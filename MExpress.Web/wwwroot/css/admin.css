@@ -1,0 +1,73 @@
+﻿/* ── Admin layout ────────────────────────────────────────── */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.sidebar {
+    min-width: 220px;
+    min-height: 100vh;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.sidebar .nav-link {
+    border-radius: 6px;
+    padding: 9px 14px;
+    margin-bottom: 3px;
+    font-size: 0.9rem;
+    transition: background 0.15s;
+}
+
+.sidebar .nav-link:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.sidebar .nav-link.active {
+    background: rgba(255, 193, 7, 0.2);
+    color: #ffc107 !important;
+}
+
+/* ── Cards dashboard ─────────────────────────────────────── */
+.card {
+    border-radius: 10px;
+    transition: transform 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+/* ── Tablas admin ────────────────────────────────────────── */
+.table th {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+
+.table td {
+    vertical-align: middle;
+    font-size: 0.9rem;
+}
+
+/* ── Badges ──────────────────────────────────────────────── */
+.badge {
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 20px;
+}
+
+/* ── Botones ─────────────────────────────────────────────── */
+.btn-warning {
+    color: #1a1a2e;
+    font-weight: 600;
+}
+
+/* ── Alertas ─────────────────────────────────────────────── */
+.alert {
+    border-radius: 8px;
+    font-size: 0.9rem;
+}

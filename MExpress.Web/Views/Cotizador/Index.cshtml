@@ -1,0 +1,236 @@
+﻿@model MExpress.Application.Features.Cotizador.Queries.CotizadorEnvio.CotizarEnvioQuery
+@{
+Layout = "~/Views/Shared/_Layout_Public.cshtml";
+ViewData["Title"] = "Cotizador";
+}
+
+<!-- Page Header -->
+<section style="background:linear-gradient(135deg,#0d1b2a,#0d3a6e);padding:48px 0">
+    <div class="container">
+        <p class="text-uppercase mb-1" style="color:#00AEEF;font-size:.8rem;font-weight:700;letter-spacing:2px">
+            Tarifas en tiempo real
+        </p>
+        <h1 style="color:white;font-weight:800;font-size:2rem">Cotizador de envíos</h1>
+        <p style="color:#a0c4e0">Ingresa los datos de tu paquete y obtén todas las opciones disponibles.</p>
+    </div>
+</section>
+
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row g-4">
+
+            <!-- Formulario -->
+            <div class="col-lg-5">
+                <div class="card border-0 shadow-sm p-4">
+                    <h5 style="color:var(--primary);font-weight:700" class="mb-4">
+                        <i class="fa fa-calculator me-2"></i>Datos del envío
+                    </h5>
+                    <form action="/Cotizador/Cotizar" method="post">
+                        <div asp-validation-summary="All" class="alert alert-danger small"
+                             style="display:@(ViewData.ModelState.IsValid ? "none" : "block")"></div>
+
+                        <!-- ── ORIGEN ─────────────────────────────── -->
+                        <p class="fw-semibold small mb-2" style="color:var(--primary)">
+                            <i class="fa fa-map-marker-alt me-1"></i>Dirección de recojo
+                        </p>
+
+                        <div class="mb-2">
+                            <label class="form-label fw-semibold small">Departamento</label>
+                            <select id="deptoOrigen" name="DepartamentoOrigen" class="form-select form-select-sm">
+                                <option value="">-- Seleccione departamento --</option>
+                            </select>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label fw-semibold small">Provincia</label>
+                            <select id="provOrigen" name="ProvinciaOrigen" class="form-select form-select-sm" disabled>
+                                <option value="">-- Seleccione provincia --</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold small">Distrito</label>
+                            <select id="distOrigen" name="DistritoOrigen" class="form-select form-select-sm" disabled>
+                                <option value="">-- Seleccione distrito --</option>
+                            </select>
+                            <input type="hidden" id="ubigeoOrigen" name="CodigoUbigeoOrigen" />
+                        </div>
+
+                        <hr/>
+
+                        <!-- ── DESTINO ─────────────────────────────── -->
+                        <p class="fw-semibold small mb-2" style="color:var(--primary)">
+                            <i class="fa fa-map-pin me-1"></i>Dirección de entrega
+                        </p>
+
+                        <div class="mb-2">
+                            <label class="form-label fw-semibold small">Departamento</label>
+                            <select id="deptoDestino" name="DepartamentoDestino" class="form-select form-select-sm">
+                                <option value="">-- Seleccione departamento --</option>
+                            </select>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label fw-semibold small">Provincia</label>
+                            <select id="provDestino" name="ProvinciaDestino" class="form-select form-select-sm" disabled>
+                                <option value="">-- Seleccione provincia --</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold small">Distrito</label>
+                            <select id="distDestino" name="DistritoDestino" class="form-select form-select-sm" disabled>
+                                <option value="">-- Seleccione distrito --</option>
+                            </select>
+                            <input type="hidden" id="ubigeoDestino" name="CodigoUbigeoDestino" />
+                        </div>
+
+                        <hr/>
+                        <p class="fw-semibold small mb-3">Dimensiones del paquete</p>
+
+                        <div class="row g-2 mb-3">
+                            <div class="col-6">
+                                <label class="form-label small">Peso (kg)</label>
+                                <input asp-for="PesoKg" class="form-control form-control-sm" placeholder="0.5" step="0.01" type="number" min="0.01"/>
+                                <span asp-validation-for="PesoKg" class="text-danger small"></span>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label small">Largo (cm)</label>
+                                <input asp-for="LargoCm" class="form-control form-control-sm" placeholder="20" step="0.01" type="number" min="0.01"/>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label small">Ancho (cm)</label>
+                                <input asp-for="AnchoCm" class="form-control form-control-sm" placeholder="15" step="0.01" type="number" min="0.01"/>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label small">Alto (cm)</label>
+                                <input asp-for="AltoCm" class="form-control form-control-sm" placeholder="10" step="0.01" type="number" min="0.01"/>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label small fw-semibold">Valor declarado (S/)</label>
+                            <input asp-for="ValorDeclarado" class="form-control form-control-sm" placeholder="100" step="0.01" type="number" min="0"/>
+                        </div>
+
+                        <button type="submit" class="btn-primary-custom w-100 justify-content-center">
+                            <i class="fa fa-search me-2"></i>Ver tarifas disponibles
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Info lateral -->
+            <div class="col-lg-7">
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <div class="card border-0 text-center p-3" style="background:#e8f4fd">
+                            <i class="fa fa-shield-alt fa-2x mb-2" style="color:var(--primary)"></i>
+                            <h6 class="fw-bold mb-1" style="font-size:.85rem">Envío seguro</h6>
+                            <p class="text-muted mb-0" style="font-size:.8rem">Seguro incluido en cada envío</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card border-0 text-center p-3" style="background:#e8f4fd">
+                            <i class="fa fa-map-marker-alt fa-2x mb-2" style="color:var(--primary)"></i>
+                            <h6 class="fw-bold mb-1" style="font-size:.85rem">Tracking real</h6>
+                            <p class="text-muted mb-0" style="font-size:.8rem">Seguimiento en tiempo real</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card border-0 text-center p-3" style="background:#e8f4fd">
+                            <i class="fa fa-clock fa-2x mb-2" style="color:var(--primary)"></i>
+                            <h6 class="fw-bold mb-1" style="font-size:.85rem">Entrega puntual</h6>
+                            <p class="text-muted mb-0" style="font-size:.8rem">98% de entregas a tiempo</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card border-0 p-4" style="background:#0d1b2a">
+                    <h6 style="color:white;font-weight:700" class="mb-3">
+                        <i class="fa fa-info-circle me-2" style="color:#00AEEF"></i>
+                        ¿Cómo calculamos el precio?
+                    </h6>
+                    <ul class="mb-0" style="color:#a0b4c8;font-size:.875rem;line-height:2">
+                        <li>Se cobra el mayor entre peso real y peso volumétrico</li>
+                        <li>Peso volumétrico = (Largo × Ancho × Alto) / 5000</li>
+                        <li>El seguro es el 0.5% del valor declarado (mínimo S/ 2)</li>
+                        <li>Las tarifas varían según el tipo de servicio y ruta</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+<script>
+    $(function () {
+
+        // ── Cargar departamentos al iniciar ──────────────────
+        function cargarDepartamentos(selectDepto) {
+            $.getJSON('/api/ubigeo/departamentos', function (data) {
+                data.forEach(function (d) {
+                    selectDepto.append(new Option(d.departamento, d.departamento));
+                });
+            });
+        }
+
+        cargarDepartamentos($('#deptoOrigen'));
+        cargarDepartamentos($('#deptoDestino'));
+
+        // ── Cascada genérica ─────────────────────────────────
+        function bindCascada(deptoSel, provSel, distSel, ubigeoHidden) {
+
+            deptoSel.on('change', function () {
+                var depto = $(this).val();
+                provSel.html('<option value="">-- Seleccione provincia --</option>').prop('disabled', true);
+                distSel.html('<option value="">-- Seleccione distrito --</option>').prop('disabled', true);
+                ubigeoHidden.val('');
+
+                if (!depto) return;
+
+                $.getJSON('/api/ubigeo/provincias', { departamento: depto }, function (data) {
+                    data.forEach(function (p) {
+                        provSel.append(new Option(p.provincia, p.provincia));
+                    });
+                    provSel.prop('disabled', false);
+                });
+            });
+
+            provSel.on('change', function () {
+                var depto = deptoSel.val();
+                var prov  = $(this).val();
+                distSel.html('<option value="">-- Seleccione distrito --</option>').prop('disabled', true);
+                ubigeoHidden.val('');
+
+                if (!prov) return;
+
+                $.getJSON('/api/ubigeo/distritos', { departamento: depto, provincia: prov }, function (data) {
+                    data.forEach(function (d) {
+                        distSel.append(new Option(d.distrito, d.distrito));
+                    });
+                    distSel.prop('disabled', false);
+                });
+            });
+
+            distSel.on('change', function () {
+                var depto = deptoSel.val();
+                var prov  = provSel.val();
+                var dist  = $(this).val();
+                if (!dist) { ubigeoHidden.val(''); return; }
+
+                // Obtener el código ubigeo del distrito seleccionado
+                $.getJSON('/api/ubigeo/distritos', { departamento: depto, provincia: prov }, function (data) {
+                    var found = data.find(function (d) { return d.distrito === dist; });
+                    if (found) ubigeoHidden.val(found.codigoUbigeo);
+                });
+            });
+        }
+
+        bindCascada(
+            $('#deptoOrigen'), $('#provOrigen'), $('#distOrigen'), $('#ubigeoOrigen')
+        );
+        bindCascada(
+            $('#deptoDestino'), $('#provDestino'), $('#distDestino'), $('#ubigeoDestino')
+        );
+
+    });
+</script>
+}

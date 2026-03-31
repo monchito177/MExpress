@@ -1,0 +1,77 @@
+﻿@model MExpress.Application.Features.Cotizador.DTOs.CotizacionListDto
+@{
+    Layout = "~/Views/Shared/_Layout_Public.cshtml";
+    ViewData["Title"] = "Resultado cotización";
+}
+
+<section style="background:linear-gradient(135deg,#0d1b2a,#0d3a6e);padding:48px 0">
+    <div class="container">
+        <h1 style="color:white;font-weight:800;font-size:2rem">
+            <i class="fa fa-list me-2" style="color:#00AEEF"></i>Opciones disponibles
+        </h1>
+        <p style="color:#a0c4e0">Selecciona el servicio que mejor se adapte a tus necesidades.</p>
+    </div>
+</section>
+
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row g-4">
+            @foreach (var c in Model.Cotizaciones)
+            {
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm h-100" style="border-radius:16px;overflow:hidden">
+                        <div style="background:var(--primary);padding:20px 24px">
+                            <h6 style="color:white;font-weight:700;margin:0">@c.TipoServicioDescripcion</h6>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="d-flex justify-content-between mb-2 small text-muted">
+                                <span>Origen</span><span class="fw-semibold text-dark">@c.DistritoOrigen</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2 small text-muted">
+                                <span>Destino</span><span class="fw-semibold text-dark">@c.DistritoDestino</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2 small text-muted">
+                                <span>Peso facturable</span><span class="fw-semibold text-dark">@c.PesoFacturable kg</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2 small text-muted">
+                                <span>Flete</span><span class="fw-semibold text-dark">S/ @c.MontoFlete.ToString("N2")</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-3 small text-muted">
+                                <span>Seguro</span><span class="fw-semibold text-dark">S/ @c.MontoSeguro.ToString("N2")</span>
+                            </div>
+                            <hr class="my-3"/>
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="fw-bold">Total</span>
+                                <h4 style="color:var(--primary);font-weight:800;margin:0">
+                                    S/ @c.MontoTotal.ToString("N2")
+                                </h4>
+                            </div>
+                            <p class="text-muted small mb-4">
+                                <i class="fa fa-clock me-1"></i>@c.TiempoEstimado
+                            </p>
+                            @if (User.Identity!.IsAuthenticated)
+                            {
+                                <a asp-area="Cliente" asp-controller="Pedidos" asp-action="Crear"
+                                   class="btn-primary-custom w-100 justify-content-center">
+                                    <i class="fa fa-box"></i> Solicitar servicio
+                                </a>
+                            }
+                            else
+                            {
+                                <a asp-controller="Auth" asp-action="Login"
+                                   class="btn-outline-custom w-100 justify-content-center">
+                                    <i class="fa fa-sign-in-alt"></i> Ingresa para solicitar
+                                </a>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+        <div class="mt-4">
+            <a asp-controller="Cotizador" asp-action="Index" class="btn-outline-custom">
+                <i class="fa fa-arrow-left"></i> Nueva cotización
+            </a>
+        </div>
+    </div>
+</section>

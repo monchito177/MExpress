@@ -1,0 +1,70 @@
+﻿
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>@ViewData["Title"] - Admin MExpress</title>
+    <link rel="stylesheet" href="~/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="~/css/all.min.css"/>
+    <link rel="stylesheet" href="~/css/admin.css"/>
+    <link rel="stylesheet" href="~/css/admin.css"/>
+</head>
+<body class="bg-light">
+    <div class="d-flex">
+        <!-- Sidebar -->
+        <nav class="sidebar bg-dark text-white" style="min-width:220px;min-height:100vh">
+            <div class="p-3 border-bottom border-secondary">
+                <h5 class="mb-0 fw-bold">
+                    <i class="fa fa-truck me-2 text-warning"></i>MExpress
+                </h5>
+                <small class="text-muted">Panel Administrador</small>
+            </div>
+            <ul class="nav flex-column p-2">
+                <li class="nav-item">
+                    <a class="nav-link text-white" asp-area="Admin" asp-controller="Home" asp-action="Index">
+                        <i class="fa fa-chart-line me-2"></i>Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" asp-area="Admin" asp-controller="Pedidos" asp-action="Index">
+                        <i class="fa fa-box me-2"></i>Pedidos
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" asp-area="Admin" asp-controller="Clientes" asp-action="Index">
+                        <i class="fa fa-users me-2"></i>Clientes
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" asp-area="Admin" asp-controller="Motorizados" asp-action="Index">
+                        <i class="fa fa-motorcycle me-2"></i>Motorizados
+                    </a>
+                </li>
+                <li class="nav-item mt-3 border-top border-secondary pt-2">
+                    <form asp-controller="Auth" asp-action="Logout" asp-area="" method="post">
+                        <button type="submit" class="btn btn-link nav-link text-danger">
+                            <i class="fa fa-sign-out-alt me-2"></i>Salir
+                        </button>
+                    </form>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Contenido principal -->
+        <div class="flex-grow-1 p-4">
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show">
+                    @TempData["Success"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+            @RenderBody()
+        </div>
+    </div>
+
+<script src="~/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

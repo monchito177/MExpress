@@ -1,0 +1,81 @@
+﻿
+@model MExpress.Application.Features.Tracking.DTOs.TrackingPedidoDto
+@{
+    ViewData["Title"] = "Tracking " + Model.CodigoTracking;
+}
+
+<div class="container py-5">
+    <div class="row">
+        <div class="col-md-5">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-dark text-white fw-bold">
+                    <i class="fa fa-box me-2"></i>@Model.CodigoTracking
+                </div>
+                <div class="card-body">
+                    <p><strong>Destinatario:</strong> @Model.NombreDestinatario</p>
+                    <p><strong>Origen:</strong> @Model.DistritoOrigen</p>
+                    <p><strong>Destino:</strong> @Model.DistritoDestino</p>
+                    <p><strong>Servicio:</strong> @Model.TipoServicio</p>
+                    @if (Model.FechaEntregaEstimada.HasValue)
+                    {
+                        <p><strong>Entrega estimada:</strong>
+                            @Model.FechaEntregaEstimada.Value.ToString("dd/MM/yyyy")</p>
+                    }
+                    <hr/>
+                    <h5 class="fw-bold">
+                        Estado:
+                        <span class="badge bg-warning text-dark">@Model.EstadoActual</span>
+                    </h5>
+                </div>
+            </div>
+
+            <!-- Historial -->
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-dark text-white fw-bold">
+                    <i class="fa fa-history me-2"></i>Historial
+                </div>
+                <ul class="list-group list-group-flush">
+                    @foreach (var item in Model.Historial.OrderByDescending(h => h.FechaHora))
+                    {
+                        <li class="list-group-item">
+                            <div class="d-flex justify-content-between">
+                                <span class="badge bg-secondary">@item.Estado</span>
+                                <small class="text-muted">
+                                    @item.FechaHora.ToString("dd/MM/yyyy HH:mm")
+                                </small>
+                            </div>
+                            <p class="mb-0 mt-1 small">@item.Descripcion</p>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+
+        <!-- Mapa -->
+        <div class="col-md-7">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-dark text-white fw-bold">
+                    <i class="fa fa-map me-2"></i>Ubicación del motorizado
+                </div>
+                <div class="card-body p-0">
+                    <div id="mapa" style="height:450px;width:100%;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const lat = @(Model.MotorizadoLatitud?.ToString("F6") ?? "-12.046374");
+    const lng = @(Model.MotorizadoLongitud?.ToString("F6") ?? "-77.042793");
+
+    function initMap() {
+        const pos = { lat, lng };
+        const map = new google.maps.Map(document.getElementById("mapa"), {
+            zoom: 14,
+            center: pos
+        });
+        new google.maps.Marker({ position: pos, map, title: "Motorizado" });
+    }
+</script>
+<script src="https://maps.googleapis.com/maps/api/js?key=TU_API_KEY&callback=initMap" async></script>

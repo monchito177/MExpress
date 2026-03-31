@@ -1,0 +1,174 @@
+﻿@model MExpress.Application.Features.Clientes.Commands.RegistrarCliente.RegistrarClienteCommand
+@{
+    Layout = "~/Views/Shared/_Layout_Public.cshtml";
+    ViewData["Title"] = "Crear cuenta";
+}
+
+<div style="min-height:80vh;background:#f4f6f9;display:flex;align-items:center">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-11">
+                <div class="row g-0 shadow-lg" style="border-radius:20px;overflow:hidden">
+
+                    <!-- Panel izquierdo -->
+                    <div class="col-lg-4 d-none d-lg-flex flex-column justify-content-center p-5"
+                         style="background:linear-gradient(135deg,#0d1b2a,#0077C8)">
+                        <div style="width:56px;height:56px;background:rgba(255,255,255,0.15);border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:20px">
+                            <i class="fa fa-user-plus fa-xl" style="color:white"></i>
+                        </div>
+                        <h2 style="color:white;font-weight:800">Únete a<br>MExpress</h2>
+                        <p style="color:#a0c4e0;font-size:.9rem;margin-top:12px">
+                            Crea tu cuenta gratis y accede a tarifas exclusivas, tracking en tiempo real y mucho más.
+                        </p>
+                        <div class="d-flex flex-column gap-3 mt-4">
+                            <div class="d-flex align-items-center gap-3">
+                                <div style="width:36px;height:36px;background:rgba(0,174,239,0.2);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                                    <i class="fa fa-tag" style="color:#00AEEF;font-size:.85rem"></i>
+                                </div>
+                                <span style="color:#a0c4e0;font-size:.85rem">Tarifas exclusivas para clientes</span>
+                            </div>
+                            <div class="d-flex align-items-center gap-3">
+                                <div style="width:36px;height:36px;background:rgba(0,174,239,0.2);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                                    <i class="fa fa-boxes" style="color:#00AEEF;font-size:.85rem"></i>
+                                </div>
+                                <span style="color:#a0c4e0;font-size:.85rem">Gestiona todos tus envíos</span>
+                            </div>
+                            <div class="d-flex align-items-center gap-3">
+                                <div style="width:36px;height:36px;background:rgba(0,174,239,0.2);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                                    <i class="fa fa-bell" style="color:#00AEEF;font-size:.85rem"></i>
+                                </div>
+                                <span style="color:#a0c4e0;font-size:.85rem">Notificaciones de estado</span>
+                            </div>
+                            <div class="d-flex align-items-center gap-3">
+                                <div style="width:36px;height:36px;background:rgba(0,174,239,0.2);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                                    <i class="fa fa-store" style="color:#00AEEF;font-size:.85rem"></i>
+                                </div>
+                                <span style="color:#a0c4e0;font-size:.85rem">Tarifa especial emprendedores</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel derecho -->
+                    <div class="col-lg-8 bg-white p-5">
+                        <h4 style="font-weight:800;color:#0d1b2a" class="mb-1">Crear cuenta gratis</h4>
+                        <p class="text-muted small mb-4">Completa tus datos para empezar a enviar</p>
+
+                        @if (TempData["Success"] != null)
+                        {
+                            <div class="alert alert-success small">
+                                <i class="fa fa-check-circle me-2"></i>@TempData["Success"]
+                            </div>
+                        }
+
+                        <form asp-controller="Auth" asp-action="Registro" method="post">
+                            <div asp-validation-summary="All" class="alert alert-danger small"
+                                 style="display:@(ViewData.ModelState.IsValid ? "none" : "block")"></div>
+
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold small">Razón social / Nombre</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light border-end-0">
+                                            <i class="fa fa-building text-muted"></i>
+                                        </span>
+                                        <input asp-for="RazonSocial" class="form-control border-start-0"
+                                               placeholder="Mi Empresa SAC"/>
+                                    </div>
+                                    <span asp-validation-for="RazonSocial" class="text-danger small"></span>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold small">Nombre de contacto</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light border-end-0">
+                                            <i class="fa fa-user text-muted"></i>
+                                        </span>
+                                        <input asp-for="NombreContacto" class="form-control border-start-0"
+                                               placeholder="Juan Pérez"/>
+                                    </div>
+                                    <span asp-validation-for="NombreContacto" class="text-danger small"></span>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold small">Correo electrónico</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light border-end-0">
+                                            <i class="fa fa-envelope text-muted"></i>
+                                        </span>
+                                        <input asp-for="Email" type="email" class="form-control border-start-0"
+                                               placeholder="correo@empresa.com"/>
+                                    </div>
+                                    <span asp-validation-for="Email" class="text-danger small"></span>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold small">Teléfono</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light border-end-0">
+                                            <i class="fa fa-phone text-muted"></i>
+                                        </span>
+                                        <input asp-for="Telefono" class="form-control border-start-0"
+                                               placeholder="999 888 777"/>
+                                    </div>
+                                    <span asp-validation-for="Telefono" class="text-danger small"></span>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold small">RUC <span class="text-muted fw-normal">(opcional)</span></label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light border-end-0">
+                                            <i class="fa fa-id-card text-muted"></i>
+                                        </span>
+                                        <input asp-for="Ruc" class="form-control border-start-0"
+                                               placeholder="20123456789"/>
+                                    </div>
+                                    <span asp-validation-for="Ruc" class="text-danger small"></span>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold small">Contraseña</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light border-end-0">
+                                            <i class="fa fa-lock text-muted"></i>
+                                        </span>
+                                        <input asp-for="Password" type="password" class="form-control border-start-0"
+                                               placeholder="Mínimo 6 caracteres"/>
+                                    </div>
+                                    <span asp-validation-for="Password" class="text-danger small"></span>
+                                </div>
+
+                                <div class="col-12">
+                                    <div class="p-3 rounded" style="background:#e8f4fd;border:1.5px solid #bee3f8">
+                                        <div class="form-check mb-0">
+                                            <input asp-for="EsEmprendedor" class="form-check-input" type="checkbox"
+                                                   style="border-color:var(--primary)"/>
+                                            <label class="form-check-label fw-semibold small" style="color:var(--primary)">
+                                                <i class="fa fa-store me-1"></i>
+                                                Soy emprendedor — quiero acceder a la tarifa especial
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-primary-custom w-100 justify-content-center mt-4">
+                                <i class="fa fa-user-plus"></i> Crear cuenta gratis
+                            </button>
+                        </form>
+
+                        <div class="text-center mt-3">
+                            <p class="text-muted small mb-0">
+                                ¿Ya tienes cuenta?
+                                <a href="/Auth/Login"
+                                   style="color:var(--primary);font-weight:600;text-decoration:none">
+                                    Ingresa aquí
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,76 @@
+﻿
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>@ViewData["Title"] - Mi Cuenta MExpress</title>
+    <link rel="stylesheet" href="~/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="~/css/all.min.css"/>
+    <link rel="stylesheet" href="~/css/admin.css"/>
+    <link rel="stylesheet" href="~/css/site.css"/>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background:#1a1a2e">
+        <div class="container">
+            <a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index" asp-area="">
+                <i class="fa fa-truck me-2 text-warning"></i>MExpress
+            </a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="Cliente" asp-controller="Home" asp-action="Index">
+                            <i class="fa fa-home me-1"></i>Inicio
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="Cliente" asp-controller="Pedidos" asp-action="Index">
+                            <i class="fa fa-box me-1"></i>Mis Pedidos
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="Cliente" asp-controller="Pedidos" asp-action="Crear">
+                            <i class="fa fa-plus me-1"></i>Nuevo Envío
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="Cliente" asp-controller="Perfil" asp-action="Index">
+                            <i class="fa fa-user me-1"></i>Mi Perfil
+                        </a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <span class="nav-link text-warning">
+                            <i class="fa fa-user-circle me-1"></i>@User.Identity!.Name
+                        </span>
+                    </li>
+                    <li class="nav-item">
+                        <form asp-controller="Auth" asp-action="Logout" asp-area="" method="post">
+                            <button type="submit" class="btn btn-link nav-link text-white">
+                                <i class="fa fa-sign-out-alt me-1"></i>Salir
+                            </button>
+                        </form>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="py-4">
+        <div class="container">
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show">
+                    @TempData["Success"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+            @RenderBody()
+        </div>
+    </main>
+
+<script src="~/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

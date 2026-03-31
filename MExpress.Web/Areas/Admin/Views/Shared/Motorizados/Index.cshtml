@@ -1,0 +1,32 @@
+﻿@model List<MotorizadoDto>
+@{
+    ViewData["Title"] = "Motorizados";
+}
+
+<h3 class="fw-bold mb-4">
+    <i class="fa fa-motorcycle me-2 text-warning"></i>Motorizados disponibles
+</h3>
+<div class="row g-3">
+    @foreach (var moto in Model)
+    {
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h6 class="fw-bold">@moto.NombreCompleto</h6>
+                    <p class="mb-1 small text-muted">
+                        <i class="fa fa-id-card me-1"></i>@moto.Dni
+                    </p>
+                    <p class="mb-1 small text-muted">
+                        <i class="fa fa-motorcycle me-1"></i>@moto.PlacaVehiculo
+                    </p>
+                    <p class="mb-1 small text-muted">
+                        <i class="fa fa-phone me-1"></i>@moto.Telefono
+                    </p>
+                    <span class="badge @(moto.Disponible ? "bg-success" : "bg-secondary")">
+                        @(moto.Disponible ? "Disponible" : "Ocupado")
+                    </span>
+                </div>
+            </div>
+        </div>
+    }
+</div>

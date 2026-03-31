@@ -1,0 +1,11 @@
+C:\MExpress\MExpress\MExpress.Domain\bin\Debug\net10.0\MExpress.Domain.deps.json
+C:\MExpress\MExpress\MExpress.Domain\bin\Debug\net10.0\MExpress.Domain.dll
+C:\MExpress\MExpress\MExpress.Domain\bin\Debug\net10.0\MExpress.Domain.pdb
+C:\MExpress\MExpress\MExpress.Domain\obj\Debug\net10.0\MExpress.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\MExpress\MExpress\MExpress.Domain\obj\Debug\net10.0\MExpress.Domain.AssemblyInfoInputs.cache
+C:\MExpress\MExpress\MExpress.Domain\obj\Debug\net10.0\MExpress.Domain.AssemblyInfo.cs
+C:\MExpress\MExpress\MExpress.Domain\obj\Debug\net10.0\MExpress.Domain.csproj.CoreCompileInputs.cache
+C:\MExpress\MExpress\MExpress.Domain\obj\Debug\net10.0\MExpress.Domain.dll
+C:\MExpress\MExpress\MExpress.Domain\obj\Debug\net10.0\refint\MExpress.Domain.dll
+C:\MExpress\MExpress\MExpress.Domain\obj\Debug\net10.0\MExpress.Domain.pdb
+C:\MExpress\MExpress\MExpress.Domain\obj\Debug\net10.0\ref\MExpress.Domain.dll

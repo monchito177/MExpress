@@ -1,0 +1,101 @@
+﻿@model MExpress.Application.Features.Auth.Commands.Login.LoginCommand
+@{
+    Layout = "~/Views/Shared/_Layout_Public.cshtml";
+    ViewData["Title"] = "Ingresar";
+}
+
+<div style="min-height:80vh;background:#f4f6f9;display:flex;align-items:center">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="row g-0 shadow-lg" style="border-radius:20px;overflow:hidden">
+
+                    <!-- Panel izquierdo -->
+                    <div class="col-lg-5 d-none d-lg-flex flex-column justify-content-center p-5"
+                         style="background:linear-gradient(135deg,#0d1b2a,#0077C8)">
+                        <div class="mb-4">
+                            <div style="width:56px;height:56px;background:rgba(255,255,255,0.15);border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:20px">
+                                <i class="fa fa-truck fa-xl" style="color:white"></i>
+                            </div>
+                            <h2 style="color:white;font-weight:800">Bienvenido a<br>MExpress</h2>
+                            <p style="color:#a0c4e0;font-size:.9rem;margin-top:12px">
+                                Ingresa a tu cuenta para gestionar tus envíos, ver el historial y coordinar con nosotros.
+                            </p>
+                        </div>
+                        <div class="d-flex flex-column gap-3 mt-2">
+                            <div class="d-flex align-items-center gap-3">
+                                <div style="width:36px;height:36px;background:rgba(0,174,239,0.2);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                                    <i class="fa fa-map-marker-alt" style="color:#00AEEF;font-size:.85rem"></i>
+                                </div>
+                                <span style="color:#a0c4e0;font-size:.85rem">Tracking en tiempo real</span>
+                            </div>
+                            <div class="d-flex align-items-center gap-3">
+                                <div style="width:36px;height:36px;background:rgba(0,174,239,0.2);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                                    <i class="fa fa-history" style="color:#00AEEF;font-size:.85rem"></i>
+                                </div>
+                                <span style="color:#a0c4e0;font-size:.85rem">Historial completo de envíos</span>
+                            </div>
+                            <div class="d-flex align-items-center gap-3">
+                                <div style="width:36px;height:36px;background:rgba(0,174,239,0.2);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                                    <i class="fa fa-credit-card" style="color:#00AEEF;font-size:.85rem"></i>
+                                </div>
+                                <span style="color:#a0c4e0;font-size:.85rem">Pagos en línea seguros</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel derecho -->
+                    <div class="col-lg-7 bg-white p-5">
+                        <h4 style="font-weight:800;color:#0d1b2a" class="mb-1">Iniciar sesión</h4>
+                        <p class="text-muted small mb-4">Ingresa tus credenciales para continuar</p>
+
+                        <form asp-controller="Auth" asp-action="Login" method="post">
+                            <div asp-validation-summary="All" class="alert alert-danger small"
+                                 style="display:@(ViewData.ModelState.IsValid ? "none" : "block")"></div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold small">Correo electrónico</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0">
+                                        <i class="fa fa-envelope text-muted"></i>
+                                    </span>
+                                    <input asp-for="Email" type="email" class="form-control border-start-0"
+                                           placeholder="correo@empresa.com"/>
+                                </div>
+                                <span asp-validation-for="Email" class="text-danger small"></span>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold small">Contraseña</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0">
+                                        <i class="fa fa-lock text-muted"></i>
+                                    </span>
+                                    <input asp-for="Password" type="password" class="form-control border-start-0"
+                                           placeholder="••••••"/>
+                                </div>
+                                <span asp-validation-for="Password" class="text-danger small"></span>
+                            </div>
+
+                            <input type="hidden" asp-for="TipoUsuario" value="Cliente"/>
+
+                            <button type="submit" class="btn-primary-custom w-100 justify-content-center mb-3">
+                                <i class="fa fa-sign-in-alt"></i> Ingresar a mi cuenta
+                            </button>
+                        </form>
+
+                        <div class="text-center">
+                            <p class="text-muted small mb-0">
+                                ¿No tienes cuenta?
+                                <a href="/Auth/Registro"
+                                   style="color:var(--primary);font-weight:600;text-decoration:none">
+                                    Regístrate gratis
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
